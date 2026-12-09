@@ -20,6 +20,12 @@ EXCUSE = (
 
 
 def main() -> int:
+    if not 1 <= len(EXCUSE) <= 140:
+        print(
+            f"entry must be 1-140 characters, got {len(EXCUSE)}",
+            file=sys.stderr,
+        )
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
